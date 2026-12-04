@@ -59,13 +59,12 @@ def active():
 
 
 # ---------------------------------------------------------------- files
-def find_char():
+def find_chars():
     fs = sorted(glob.glob(os.path.join(CHAR_DIR, "*.fbx")))
     if not fs:
         raise SystemExit("No .fbx found in characters folder")
     pref = [f for f in fs if os.path.basename(f).lower().startswith("karna")]
-    plain = [f for f in fs if "(" not in os.path.basename(f)]
-    return (pref or plain or fs)[0]
+    return pref + [f for f in fs if f not in pref]
 
 
 ANIM_KEYS = {"idle": ["idle"], "bow": ["draw arrow", "archery", "bow"], "sword": ["sword"],
@@ -99,13 +98,21 @@ for eng in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"):
         pass
 
 # ---------------------------------------------------------------- character
-char_path = find_char()
-print("Character:", char_path)
-new = import_fbx(char_path)
-arm = next((o for o in new if o.type == "ARMATURE"), None)
-meshes = [o for o in new if o.type == "MESH"]
-if arm is None or not meshes:
-    raise SystemExit("Character file has no armature or mesh - re-download from Mixamo 'With Skin'")
+arm, meshes = None, []
+for char_path in find_chars():                       # use the first file that is rigged
+    print("Trying character:", char_path)
+    new = import_fbx(char_path)
+    arm = next((o for o in new if o.type == "ARMATURE"), None)
+    meshes = [o for o in new if o.type == "MESH"]
+    if arm is not None and meshes:
+        print("Character:", char_path)
+        break
+    print("  -> not rigged (no skeleton), skipping")
+    for o in new:
+        bpy.data.objects.remove(o, do_unlink=True)
+    arm, meshes = None, []
+if arm is None:
+    raise SystemExit("No rigged character found - download Karna from Mixamo 'With Skin' into characters")
 if arm.animation_data:
     arm.animation_data.action = None
 
