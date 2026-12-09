@@ -18,8 +18,8 @@ const EPI = {
     // p1 after Abhimanyu was gone, Arjuna made this vow
     (c, lt, t, sp) => {
       env(c, { pal: 'night', t, sun: false, stars: true, battle: true }); zoom(c, lt, sp.d, 0.05);
-      fire(c, 540, 1680, 1.3, t);
-      fig(c, { who: 'arjuna', x: 540, y: 1600, s: 1.1, dir: 1, t, angry: true, smile: false, mouth: talk(t, t > K(sp, 1)), armN: { u: -70, f: -100 }, aura: 0.3, auraCol: '255,150,80' });
+      fire(c, 820, 1640, 1.1, t);
+      fig(c, { who: 'arjuna', x: 400, y: 1640, s: 1.1, dir: 1, t, angry: true, smile: false, mouth: talk(t, t > K(sp, 1)), armN: { u: -70, f: -100 }, aura: 0.3, auraCol: '255,150,80' });
     },
     // p2 day fourteen: the Kauravas hide Jayadratha at the very back
     (c, lt, t, sp) => {

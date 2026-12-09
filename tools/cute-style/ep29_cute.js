@@ -24,8 +24,8 @@ const EPI = {
     },
     // p2 then Bhima vowed: one day I will break your thigh
     (c, lt, t, sp) => {
-      palace(c, null, 1); zoom(c, lt, sp.d, 0.07, 540, 1200); fire(c, 540, 1700, 1.2, t);
-      fig(c, { who: 'bhima', x: 540, y: 1620, s: 1.2, dir: 1, t, angry: true, smile: false, mouth: talk(t), aura: 0.35, auraCol: '255,130,70', armN: { u: -80, f: -100 }, propF: gadaProp(110) });
+      palace(c, null, 1); zoom(c, lt, sp.d, 0.07, 540, 1200); fire(c, 820, 1640, 1.0, t);
+      fig(c, { who: 'bhima', x: 400, y: 1650, s: 1.2, dir: 1, t, angry: true, smile: false, mouth: talk(t), aura: 0.35, auraCol: '255,130,70', armN: { u: -80, f: -100 }, propF: gadaProp(110) });
     },
     // p3 day eighteen of Kurukshetra: the Kaurava army is gone
     (c, lt, t, sp) => {

@@ -73,9 +73,9 @@ const EPI = {
     // p8 the vow: kill Jayadratha before sunset tomorrow, or enter the fire
     (c, lt, t, sp) => {
       env(c, { pal: 'night', t, sun: false, stars: true, battle: true }); zoom(c, lt, sp.d, 0.07, 540, 1100);
-      if (t > K(sp, 1)) fire(c, 540, 1700, 1.6 * eOut(seg(t, K(sp, 1), K(sp, 1) + 0.6)), t);
-      fig(c, { who: 'arjuna', x: 540, y: GY, s: S1, dir: 1, t, angry: true, smile: false, mouth: talk(t), armN: { u: -100, f: -95 }, propF: (cc, p) => bowShape(cc, p.hx, p.hy, -80, 0) });
-      bubble(c, 820, 560, 160, 120, 700, 780, 1, cc => { env(cc, { pal: 'dusk', t, sunX: 820, sunY: lerp(520, 620, (t * 0.2) % 1), sunR: 70, trees: false }) });
+      if (t > K(sp, 1)) fire(c, 820, 1640, 1.3 * eOut(seg(t, K(sp, 1), K(sp, 1) + 0.6)), t);
+      fig(c, { who: 'arjuna', x: 400, y: GY, s: S1, dir: 1, t, angry: true, smile: false, mouth: talk(t), armN: { u: -100, f: -95 }, propF: (cc, p) => bowShape(cc, p.hx, p.hy, -80, 0) });
+      bubble(c, 760, 560, 160, 120, 620, 780, 1, cc => { env(cc, { pal: 'dusk', t, sunX: 820, sunY: lerp(520, 620, (t * 0.2) % 1), sunR: 70, trees: false }) });
     },
     // p9 Abhimanyu is gone, but his courage lives forever
     (c, lt, t, sp) => {
