@@ -17,7 +17,7 @@ def load(f):
     return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 's16le', '-'],
                                         capture_output=True).stdout, np.int16).astype(np.float32) / 32768
 
-raw = load(os.path.join(HERE, 'zip', FILES[EP]))
+raw = load(os.path.join(HERE, 'zip', FILES.get(EP, f'ep{EP}.mp3')))
 # --- speech segments via RMS (10ms frames)
 fr = SR // 100; n = len(raw) // fr
 rms = np.sqrt((raw[:n * fr].reshape(n, fr) ** 2).mean(1)) + 1e-9

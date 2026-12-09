@@ -1,1 +1,3 @@
 tools/build/
+__pycache__/
+tools/ep8-style/zip/
