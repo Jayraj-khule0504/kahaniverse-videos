@@ -2,7 +2,7 @@
 # python3 meta_next.py add EP [EP...]  -> appends/updates entries in mahabharat/schedule.json
 import sys, json, os, datetime
 BASE = 'https://raw.githubusercontent.com/Jayraj-khule0504/kahaniverse-videos/main/mahabharat/'
-START = datetime.date(2026, 12, 10)  # EP16
+START = datetime.date(2026, 12, 9)  # EP16 (posted manually on Dec 9)
 TAIL = '#mahabharat #mahabharata #mahabharatstories #sanatandharma #hindumythology #indianmythology #mythology #bhagavadgita #hindistories #kahani #animation #animatedstory #reelsindia #trendingreels #viralreels #explorepage #kahaniverse'
 YT_TAIL = ['mahabharat', 'mahabharata', 'mahabharat in hindi', 'hindu mythology', 'sanatan dharma', 'mahabharat shorts', 'kahaniverse']
 E = {
